@@ -1,0 +1,16 @@
+{
+  "name": "mp-backend-example",
+  "version": "1.0.0",
+  "description": "Backend de ejemplo para ngx-mp-payments - Crea preferencias y procesa pagos",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.3.1",
+    "express": "^5.1.0",
+    "mercadopago": "^2.0.15"
+  }
+}

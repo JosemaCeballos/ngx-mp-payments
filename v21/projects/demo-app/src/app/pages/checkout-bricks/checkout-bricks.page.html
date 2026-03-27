@@ -1,0 +1,33 @@
+<h1>Checkout Bricks</h1>
+<p>Formulario de pago embebido con Payment Brick de Mercado Pago.</p>
+
+<div class="product-card">
+    <h2>Producto Demo</h2>
+    <p class="price">$ {{ amount() }}</p>
+    <p>Producto de prueba para demostrar la integración.</p>
+</div>
+
+<!-- ── PAYMENT BRICK ── -->
+<div class="brick-wrapper">
+    <mp-checkout-brick type="payment" [amount]="amount()" [processPaymentUrl]="processUrl"
+        [customization]="brickCustomization" (paymentSuccess)="onPaymentSuccess($event)"
+        (paymentError)="onPaymentError($event)" (brickReady)="onBrickReady()"
+        (loadingChange)="onLoadingChange($event)" />
+</div>
+
+<!-- ── RESULTADO ── -->
+@if (paymentResult()) {
+<div class="result" [class.success]="paymentResult()?.status === 'approved'">
+    <h3>Resultado del pago</h3>
+    <p><strong>ID:</strong> {{ paymentResult()?.id }}</p>
+    <p><strong>Estado:</strong> {{ paymentResult()?.status }}</p>
+    <p><strong>Detalle:</strong> {{ paymentResult()?.statusDetail }}</p>
+</div>
+}
+
+@if (errorMsg()) {
+<div class="error">
+    <h3>Error</h3>
+    <p>{{ errorMsg() }}</p>
+</div>
+}

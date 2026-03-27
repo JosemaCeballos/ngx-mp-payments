@@ -1,0 +1,30 @@
+{
+  "name": "ngx-mp-payments",
+  "version": "1.0.0",
+  "description": "Angular library for Mercado Pago integration — Checkout Bricks & Checkout Pro",
+  "license": "MIT",
+  "author": "jceballos.dev.1998@gmail.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JosemaCeballos/ngx-mp-payments.git"
+  },
+  "keywords": [
+    "angular",
+    "mercadopago",
+    "mercado-pago",
+    "payment",
+    "checkout",
+    "bricks",
+    "checkout-pro",
+    "sdk",
+    "ngx"
+  ],
+  "peerDependencies": {
+    "@angular/common": "^21.0.0",
+    "@angular/core": "^21.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false
+}

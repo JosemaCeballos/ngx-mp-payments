@@ -1,0 +1,40 @@
+<h1>Checkout Pro</h1>
+<p>
+    Botón de pago que redirige al checkout hospedado de Mercado Pago.
+</p>
+
+<div class="product-card">
+    <h2>Producto Demo</h2>
+    <p class="price">$ 2500.00</p>
+    <p>Suscripción Premium - 1 mes</p>
+</div>
+
+@if (loading()) {
+<p>Creando preferencia de pago...</p>
+}
+
+@if (errorMsg()) {
+<div class="error">
+    <p>{{ errorMsg() }}</p>
+</div>
+}
+
+<!-- ── WALLET BRICK (CHECKOUT PRO) ── -->
+@if (preferenceId()) {
+<div class="wallet-wrapper">
+    <mp-payment-button [preferenceId]="preferenceId()!" (buttonReady)="onButtonReady()"
+        (buttonError)="onButtonError($event)" />
+</div>
+}
+
+<section class="info">
+    <h3>¿Cómo funciona?</h3>
+    <ol>
+        <li>La app crea una <strong>preferencia</strong> en el backend con los datos del producto.</li>
+        <li>El backend usa el <strong>Access Token</strong> para comunicarse con la API de MP.</li>
+        <li>La API retorna un <strong>preferenceId</strong>.</li>
+        <li>El frontend renderiza el botón de pago con ese ID.</li>
+        <li>Al hacer clic, el usuario va al checkout seguro de MP.</li>
+        <li>Después del pago, MP redirige al usuario de vuelta a tu app.</li>
+    </ol>
+</section>
